@@ -1,0 +1,23 @@
+; Example zone export for mailauthaudit (made-up domains)
+$ORIGIN acme-retail.example.
+$TTL 3600
+@          IN MX 10 mx1.mailhost.example.
+@          IN TXT "v=spf1 include:_spf.mailhost.example ip4:203.0.113.10 -all"
+_dmarc     IN TXT "v=DMARC1; p=reject; rua=mailto:dmarc@acme-retail.example; adkim=s"
+s2048._domainkey IN TXT ( "v=DKIM1; k=rsa; " "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQIDAQAB" )
+
+$ORIGIN acme-mail.example.
+@          IN MX 10 mx1.mailhost.example.
+@          IN TXT "v=spf1 a mx include:_spf.mailhost.example include:spf.crm.example include:spf.helpdesk.example include:mail.invoicing.example include:spf.newsletter.example include:spf.payroll.example include:spf.ticketing.example include:spf.survey.example ~all"
+_dmarc     IN TXT "v=DMARC1; p=none; sp=none; rua=mailto:reports@dmarc-vendor.example"
+k1._domainkey IN TXT ( "v=DKIM1; t=y; k=rsa; " "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQIDAQAB" )
+old._domainkey IN TXT ( "v=DKIM1; k=rsa; " "p=MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAwEAAQ==" )
+
+$ORIGIN acme-parked.example.
+@          IN A 203.0.113.50
+www        IN CNAME acme-parked.example.
+_dmarc     IN TXT "v=DMARC1; p=quarantine; pct=50"
+
+; provider record we know about, so its nested lookups are counted
+$ORIGIN mailhost.example.
+_spf       IN TXT "v=spf1 include:_netblocks.mailhost.example include:_netblocks2.mailhost.example ~all"
